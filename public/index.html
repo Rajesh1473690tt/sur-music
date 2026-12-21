@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060917">
+<title>NO LOVE</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060917;--bg2:#0f1533;--bg3:#1a2250;--ink:#f2f8ff;--mute:#9db0d9;--acc:#22d3ee;--acc2:#ff4f9a;--vio:#8b5cf6;--grad:linear-gradient(120deg,#22d3ee,#8b5cf6 50%,#ff4f9a);--beat:0;--nav:64px;--mini:68px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg{width:24px;height:24px;fill:currentColor;flex:none}
+#app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center}
+.logo i svg{width:16px;height:16px;fill:var(--bg)}
+header .sp{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:9px;background:var(--bg3);font-weight:500;font-size:.95rem}
+.chip.on{background:var(--ink);color:var(--bg)}
+#view{flex:1;overflow-y:auto;padding:4px 0 calc(var(--nav) + var(--mini) + 24px + env(safe-area-inset-bottom,0));-webkit-overflow-scrolling:touch}
+h2{font-size:1.35rem;margin:22px 16px 10px;display:flex;align-items:center;justify-content:space-between}
+.pill{font-size:.85rem;font-weight:500;border:1px solid var(--mute);border-radius:99px;padding:4px 12px}
+.row{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 16px}
+.row .art{width:48px;height:48px;border-radius:6px;background:var(--bg3) center/cover;flex:none}
+.row .tx{flex:1;min-width:0}
+.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:.88rem}
+.row.cur .t{color:var(--acc)}
+.more{width:40px;height:40px;display:grid;place-items:center;color:var(--mute)}
+.cards{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:none;width:140px}
+.card .art{width:140px;height:140px;border-radius:8px;background:var(--bg3) center/cover;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.tile{border-radius:10px;padding:16px 14px;min-height:78px;font-weight:700;font-size:1.05rem;text-align:left;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.search{margin:6px 16px 8px;display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:12px;padding:0 12px}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;padding:13px 0;outline:none;min-width:0}
+.empty,.load{color:var(--mute);text-align:center;padding:36px 24px}
+.back{display:flex;align-items:center;gap:6px;padding:8px 12px;font-weight:600}
+#mini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0) + 6px);height:var(--mini);background:var(--bg3);border-radius:12px;display:none;align-items:center;gap:12px;padding:0 8px 0 8px;overflow:hidden;z-index:5}
+#mini .art{width:50px;height:50px;border-radius:6px;background:var(--bg2) center/cover;flex:none}
+#mini .tx{flex:1;min-width:0}
+#mini .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);width:0}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom,0));padding-bottom:env(safe-area-inset-bottom,0);background:var(--bg);border-top:1px solid var(--bg3);display:flex;z-index:6}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem;color:var(--mute)}
+nav button.on{color:var(--ink)}
+#full{position:fixed;inset:0;background:linear-gradient(180deg,#2a1f2e,var(--bg) 70%);z-index:10;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0) + 10px) 22px calc(env(safe-area-inset-bottom,0) + 18px);overflow-y:auto}
+#full .top{display:flex;justify-content:space-between;align-items:center}
+#full .big{width:100%;max-width:340px;aspect-ratio:1;border-radius:14px;background:var(--bg3) center/cover;margin:18px auto;box-shadow:0 18px 40px #0008}
+#full h3{margin:0;font-size:1.35rem}
+#full .ar{color:var(--mute);margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.times{display:flex;justify-content:space-between;color:var(--mute);font-size:.8rem}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
+.ctl .play{width:68px;height:68px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.ctl .play svg{width:34px;height:34px}
+.ctl .on{color:var(--acc)}
+#sheet{position:fixed;inset:0;background:#0009;z-index:20;display:none;align-items:flex-end}
+#sheet .box{width:100%;background:var(--bg2);border-radius:18px 18px 0 0;padding:14px 8px calc(env(safe-area-inset-bottom,0) + 12px)}
+#sheet .box button{display:block;width:100%;text-align:left;padding:14px 16px;font-size:1.02rem}
+#sheet .hd{padding:6px 16px 10px;border-bottom:1px solid var(--bg3);margin-bottom:4px}
+.dl{display:block;padding:14px 16px;color:var(--acc);font-size:1.02rem;font-weight:600}
+.sug{width:100%;text-align:left;padding-top:10px;padding-bottom:10px}
+.sec{font-size:1.05rem;margin:14px 16px 4px}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--mini) + 30px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:.9rem;z-index:30;display:none;max-width:90%}
+@media (min-width:700px){#app,#full{max-width:560px;margin:0 auto}#mini,nav{max-width:560px;margin:0 auto}}
+
+/* ===== NO LOVE theme : neon + sparkle ===== */
+.chip,nav button,h2,.pill,.tile,.times,.dl,#bPct{font-family:"Rajdhani","Hind Siliguri",sans-serif}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:calc(.8 + var(--beat)*.2);background:
+ radial-gradient(40% 35% at 15% 10%,rgba(34,211,238,.30),transparent 70%),
+ radial-gradient(38% 34% at 90% 22%,rgba(255,79,154,.26),transparent 70%),
+ radial-gradient(45% 40% at 50% 100%,rgba(139,92,246,.32),transparent 70%);animation:aur 14s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 calc(30px + var(--beat)*70px) rgba(34,211,238,calc(var(--beat)*.36)),inset 0 0 90px rgba(255,79,154,calc(var(--beat)*.2))}
+@keyframes aur{0%{transform:translate3d(-3%,-2%,0) rotate(0)}100%{transform:translate3d(3%,3%,0) rotate(6deg)}}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1}
+.logo{gap:10px}
+.logo i{background:var(--grad);box-shadow:0 0 16px rgba(34,211,238,.75);animation:pulse 2s ease-in-out infinite}
+.logo i svg{fill:#05081a}
+@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 26px rgba(255,79,154,.85)}}
+.nlw{position:relative;display:inline-block;padding:0 6px}
+.nl{font-family:"Noto Sans Math","Segoe UI Symbol","Cambria Math","Hind Siliguri",sans-serif;font-weight:700;letter-spacing:.06em;white-space:nowrap;
+ background:linear-gradient(100deg,#22d3ee 0%,#fff 18%,#ff4f9a 38%,#8b5cf6 58%,#22d3ee 78%,#fff 100%);background-size:250% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 3.2s linear infinite;filter:drop-shadow(0 0 8px rgba(34,211,238,.6))}
+@keyframes shine{to{background-position:-250% 0}}
+.tw{position:absolute;color:#fff;font-size:.7rem;line-height:1;pointer-events:none;text-shadow:0 0 8px #22d3ee,0 0 14px #ff4f9a;opacity:0;animation:tw 2.4s ease-in-out infinite}
+.tw.t1{top:-4px;left:2px}.tw.t2{bottom:-2px;left:48%;animation-delay:.8s}.tw.t3{top:0;right:-2px;animation-delay:1.5s}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+#goSearch{color:var(--acc);filter:drop-shadow(0 0 6px rgba(34,211,238,.7))}
+.chip{background:rgba(26,34,80,.75);border:1px solid rgba(139,92,246,.4);letter-spacing:.05em;text-transform:uppercase;font-size:.82rem;font-weight:700;border-radius:8px;backdrop-filter:blur(6px);transition:.2s}
+.chip.on{background:var(--grad);color:#05081a;border-color:transparent;box-shadow:0 0 16px rgba(34,211,238,.55)}
+h2{font-weight:700;letter-spacing:.03em;text-shadow:0 0 18px rgba(34,211,238,.4)}
+.pill{border-color:rgba(34,211,238,.65);color:var(--acc);background:rgba(34,211,238,.08);letter-spacing:.05em;font-weight:600}
+.row{border-radius:12px;margin:2px 8px;padding:6px 6px 6px 8px;transition:background .2s}
+.row:active{background:rgba(139,92,246,.2)}
+.row .art{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.4)}
+.row.cur{background:linear-gradient(90deg,rgba(34,211,238,.16),rgba(255,79,154,.13));box-shadow:inset 0 0 0 1px rgba(34,211,238,.25)}
+.row.cur .t{color:var(--acc);text-shadow:0 0 10px rgba(34,211,238,.6)}
+.card .art,.tile{position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s}
+.card:active .art,.tile:active{transform:scale(.96)}
+.card .art::after,.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.34) 50%,transparent 60%);transform:translateX(-130%);animation:sweep 5s ease-in-out infinite}
+.card:nth-child(2n) .art::after,.tile:nth-child(2n)::after{animation-delay:1.2s}
+.card:nth-child(3n) .art::after,.tile:nth-child(3n)::after{animation-delay:2.4s}
+@keyframes sweep{0%,60%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.tile{letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.search{background:rgba(15,21,51,.8);border:1px solid rgba(34,211,238,.38);box-shadow:0 0 18px rgba(34,211,238,.18)}
+#mini{background:rgba(15,21,51,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(139,92,246,.45);box-shadow:0 0 calc(18px + var(--beat)*22px) rgba(139,92,246,.45)}
+#mini .bar{background:var(--grad);box-shadow:0 0 8px #22d3ee}
+#mini .art,.row .art{background-color:var(--bg3)}
+nav{background:rgba(6,9,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(34,211,238,.28)}
+nav button{font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+nav button.on{color:var(--acc);text-shadow:0 0 10px rgba(34,211,238,.7)}
+nav button.on svg{filter:drop-shadow(0 0 6px #22d3ee)}
+#full{background:radial-gradient(80% 50% at 50% 0%,rgba(139,92,246,.5),transparent 70%),radial-gradient(70% 40% at 100% 65%,rgba(255,79,154,.28),transparent 70%),radial-gradient(60% 35% at 0% 80%,rgba(34,211,238,.22),transparent 70%),var(--bg)}
+#full .big{position:relative;transform:scale(calc(1 + var(--beat)*.035));box-shadow:0 0 calc(26px + var(--beat)*50px) rgba(34,211,238,.5),0 0 60px rgba(255,79,154,.3)}
+#full .big::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:17px;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ff4f9a,#22d3ee,#8b5cf6);background-size:300% 100%;animation:flow 4s linear infinite;filter:blur(5px)}
+@keyframes flow{to{background-position:-300% 0}}
+#viz{width:100%;height:84px;display:block;margin:0 0 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;outline:none;background:linear-gradient(90deg,#22d3ee,#ff4f9a) 0/var(--p,0%) 100% no-repeat,rgba(255,255,255,.15)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 12px #22d3ee}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 12px #22d3ee}
+.ctl .play{background:var(--grad);color:#05081a;box-shadow:0 0 calc(18px + var(--beat)*34px) rgba(255,79,154,.65)}
+.ctl .on{color:var(--acc);filter:drop-shadow(0 0 6px #22d3ee)}
+#sheet .box{background:rgba(15,21,51,.96);border-top:1px solid rgba(34,211,238,.45);box-shadow:0 -10px 40px rgba(139,92,246,.35)}
+#toast{background:var(--grad);color:#05081a;font-weight:600;box-shadow:0 0 18px rgba(34,211,238,.5)}
+/* equalizer bars (গানের সাথে নাচে) */
+.eq{display:none;align-items:flex-end;gap:2px;height:20px;width:24px;flex:none}
+.eq i{flex:1;height:25%;border-radius:2px;background:linear-gradient(to top,#22d3ee,#ff4f9a);animation:eq .9s ease-in-out infinite;animation-play-state:paused}
+.eq i:nth-child(2){animation-duration:.65s;animation-delay:-.2s}.eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.5s}
+.eq i:nth-child(4){animation-duration:.75s;animation-delay:-.1s}.eq i:nth-child(5){animation-duration:.95s;animation-delay:-.4s}
+body.playing .eq i{animation-play-state:running}
+#mini .eq,.row.cur .eq{display:flex}
+@keyframes eq{0%,100%{height:18%}50%{height:100%}}
+/* loading screen */
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;animation:bootOut .7s ease 5.4s forwards}
+#boot::before{content:"";position:absolute;inset:-20%;background:radial-gradient(45% 40% at 20% 20%,rgba(34,211,238,.32),transparent 70%),radial-gradient(45% 40% at 85% 75%,rgba(255,79,154,.3),transparent 70%),radial-gradient(40% 40% at 50% 50%,rgba(139,92,246,.28),transparent 70%);animation:aur 6s ease-in-out infinite alternate}
+#boot.out{animation:bootOut .7s ease forwards}
+@keyframes bootOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
+.bt{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;width:min(86vw,340px);text-align:center}
+.orb{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.orb .ring{position:absolute;border-radius:50%;border:2px solid transparent}
+.orb .r1{inset:0;border-top-color:#22d3ee;border-bottom-color:#22d3ee;animation:spin 2.2s linear infinite;box-shadow:0 0 18px rgba(34,211,238,.45)}
+.orb .r2{inset:16px;border-left-color:#ff4f9a;border-right-color:#ff4f9a;animation:spin 1.6s linear infinite reverse;box-shadow:0 0 18px rgba(255,79,154,.45)}
+.orb .r3{inset:32px;border:2px dashed rgba(139,92,246,.8);animation:spin 5s linear infinite}
+.orb .core{width:68px;height:68px;border-radius:50%;background:var(--grad);display:grid;place-items:center;animation:pulse 1.4s ease-in-out infinite;box-shadow:0 0 30px rgba(139,92,246,.8)}
+.orb .core svg{width:32px;height:32px;fill:#05081a}
+.orb .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #22d3ee;inset:0;margin:auto;--r:85px;animation:orbit 3s linear infinite}
+.orb .d2{animation-duration:4.2s;animation-direction:reverse;box-shadow:0 0 12px 3px #ff4f9a;--r:69px}
+.orb .d3{animation-duration:2.4s;box-shadow:0 0 12px 3px #8b5cf6;--r:53px}
+@keyframes orbit{from{transform:rotate(0) translateY(calc(var(--r) * -1))}to{transform:rotate(360deg) translateY(calc(var(--r) * -1))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bt .nl{font-size:1.9rem}
+.wave{display:flex;align-items:center;gap:3px;height:44px}
+.wave i{width:4px;height:20%;border-radius:3px;background:linear-gradient(to top,#22d3ee,#ff4f9a);animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:15%}50%{height:100%}}
+.pbar{width:100%;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.pbar b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ff4f9a);box-shadow:0 0 14px #22d3ee}
+.bmeta{display:flex;justify-content:space-between;width:100%;color:var(--mute);font-size:.9rem}
+#bPct{font-weight:700;color:#fff;letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){.nl,.eq i,.wave i,body::before,.card .art::after,.tile::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="boot">
+  <div class="bt">
+    <div class="orb"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="dot"></i><i class="dot d2"></i><i class="dot d3"></i>
+      <div class="core"><svg viewBox="0 0 24 24"><path d="M12 3v10.5A4 4 0 1 0 14 17V7h4V3z"/></svg></div></div>
+    <div class="nlw"><span class="nl">⦏𝐍𝐎 𝐋𝐎𝐕𝐄⦐</span><b class="tw t1">✦</b><b class="tw t2">✦</b><b class="tw t3">✧</b></div>
+    <div class="wave" id="bWave"></div>
+    <div class="pbar"><b id="bFill"></b></div>
+    <div class="bmeta"><span id="bTip">সুর খুঁজছি…</span><span id="bPct">0%</span></div>
+  </div>
+</div>
+<div id="app">
+  <header>
+    <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M12 3v10.5A4 4 0 1 0 14 17V7h4V3z"/></svg></i><span class="nlw"><span class="nl">⦏𝐍𝐎 𝐋𝐎𝐕𝐄⦐</span><b class="tw t1">✦</b><b class="tw t2">✦</b><b class="tw t3">✧</b></span></div>
+    <div class="sp"></div>
+    <button class="ib" id="goSearch" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></button>
+  </header>
+  <div class="chips" id="chips"></div>
+  <div id="view"></div>
+</div>
+
+<div id="mini">
+  <div class="art" id="mArt"></div>
+  <div class="tx" id="mTx"><div class="t" id="mT"></div><div class="s" id="mS"></div></div>
+  <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="ib" id="mPlay" aria-label="Play or pause"></button>
+  <div class="bar" id="mBar"></div>
+</div>
+
+<nav>
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</button>
+  <button data-tab="explore"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 6.5-2 5-5 2 2-5z"/></svg>Explore</button>
+  <button data-tab="library"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Library</button>
+</nav>
+
+<div id="full">
+  <div class="top">
+    <button class="ib" id="fClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+    <span style="color:var(--mute)">Now playing</span>
+    <button class="ib" id="fMore" aria-label="More"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
+  </div>
+  <div class="big" id="fArt"></div>
+  <canvas id="viz"></canvas>
+  <h3 id="fT"></h3><div class="ar" id="fS"></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+  <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+  <div class="ctl">
+    <button class="ib" id="bShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.6l-3.1 4.4L8.9 16H5v-2h2.9l2.5-3.6L7.9 7H5V5h3.9l2.9 4.1L14.4 6H17zm0 10 4 4-4 4v-3h-2.6l-2.5-3.6 1.2-1.7L14.9 16H17z"/></svg></button>
+    <button class="ib" id="bPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg></button>
+    <button class="ib play" id="bPlay" aria-label="Play or pause"></button>
+    <button class="ib" id="bNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+    <button class="ib" id="bRep" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
+  </div>
+  <div style="display:flex;justify-content:center"><button class="chip" id="bLike">♡ Like</button></div>
+  <h2 style="margin:18px 0 6px">Up next</h2>
+  <div id="upnext" style="margin:0 -22px"></div>
+</div>
+
+<div id="sheet"><div class="box" id="sheetBox"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const HOST = "https://api.audius.co";
+const APP = "SurMusic";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICON = {
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  more: '<svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+  back: '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>',
+};
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+let liked = store.get("sur_liked", []);
+let recent = store.get("sur_recent", []);
+
+/* ---------- api ---------- */
+const cache = new Map();
+async function api(path, params = {}) {
+  const qs = new URLSearchParams({ ...params, app_name: APP }).toString();
+  const url = `${HOST}/v1${path}?${qs}`;
+  if (cache.has(url)) return cache.get(url);
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("API " + r.status);
+  const j = await r.json();
+  const out = (j.data || []).map(norm).filter(Boolean);
+  cache.set(url, out);
+  return out;
+}
+function norm(t) {
+  if (!t || !t.id || t.is_streamable === false || (t.access && t.access.stream === false)) return null;
+  const a = t.artwork || {};
+  return {
+    id: t.id,
+    title: t.title || "Untitled",
+    artist: t.user?.name || "Unknown",
+    art: a["480x480"] || a["150x150"] || a["1000x1000"] || "",
+    dur: t.duration || 0,
+    plays: t.play_count || 0,
+    src: "audius",
+  };
+}
+const streamUrl = (id) => `${HOST}/v1/tracks/${id}/stream?app_name=${APP}`;
+
+/* ---------- moods / genres ---------- */
+const MOODS = [
+  ["Relax", "chill relax"], ["Feel good", "happy"], ["Energise", "energy"], ["Romance", "love"],
+  ["Focus", "focus"], ["Party", "party"], ["Sad", "sad"], ["Hindi", "hindi"], ["Bangla", "bangla"],
+];
+const GENRES = [
+  ["Lo-Fi", "#7f5af0", "#2cb67d"], ["Pop", "#ff6b9d", "#c44569"], ["Electronic", "#00b4db", "#0083b0"],
+  ["Hip-Hop/Rap", "#f7971e", "#c0392b"], ["Acoustic", "#a8c0a0", "#4b7a5a"], ["Ambient", "#5f72bd", "#9b23ea"],
+  ["Rock", "#e52d27", "#8e0e00"], ["Jazz", "#c79081", "#6a3a2a"], ["R&B/Soul", "#8e2de2", "#4a00e0"],
+  ["Classical", "#bdc3c7", "#2c3e50"], ["Devotional", "#f9d423", "#e65c00"], ["World", "#11998e", "#38ef7d"],
+];
+
+/* ---------- player ---------- */
+const audio = new Audio();
+audio.preload = "auto";
+let queue = [], qi = -1, shuffle = false, repeat = 0; // 0 off, 1 all, 2 one
+
+function curTrack() { return queue[qi]; }
+function playList(list, i) { queue = list.slice(); qi = i; load(true); }
+/* ---------- multi-source (সার্ভার প্রক্সি: /api/sur) ---------- */
+async function sur(op, params = {}) {
+  const r = await fetch("/api/sur?" + new URLSearchParams({ op, ...params }));
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok) throw new Error(j.error || "failed");
+  return j;
+}
+const hid = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const resolved = new Map(); // সেশন-ক্যাশ: track id -> audio url
+async function resolveAudio(t, force) {
+  if (!force && resolved.has(t.id)) return resolved.get(t.id);
+  if (!t.src || t.src === "audius") {
+    if (!force) { // রিডাইরেক্ট এড়িয়ে সরাসরি স্ট্রিম লিংক আনো
+      let u = streamUrl(t.id);
+      try { const j = await (await fetch(u + "&no_redirect=true")).json(); if (typeof j.data === "string" && j.data) u = j.data; } catch {}
+      resolved.set(t.id, u); return u;
+    }
+  } else if (!force && t.audio) return t.audio;
+  let u;
+  if (t.yt) u = (await sur("audio", { url: t.yt })).audio;
+  else { const r = await sur("search", { q: (t.title + " " + (t.artist || "")).trim() }); u = r.tracks?.[0]?.audio; }
+  if (!u) throw new Error("no audio");
+  resolved.set(t.id, u); return u;
+}
+async function fromLink(u) {
+  const yt = /(youtube\.com|youtu\.be)/i.test(u);
+  const r = await sur(yt ? "audio" : "link", { url: u });
+  let host = "Link"; try { host = new URL(u).hostname.replace(/^www\./, ""); } catch {}
+  const t = { id: "l:" + hid(u), title: r.title || "Link থেকে গান", artist: r.artist || (yt ? "YouTube" : host), art: r.art || "", dur: r.dur || 0, plays: 0, src: yt ? "yt" : "direct", yt: yt ? u : undefined, audio: yt ? undefined : r.audio };
+  if (yt) resolved.set(t.id, r.audio);
+  return t;
+}
+
+let loadTok = 0, fails = 0, watch; const triedFb = new Set();
+function armWatch(t, my) { // ৯ সেকেন্ডে শুরু না হলে অন্য সোর্সে চেষ্টা
+  clearTimeout(watch);
+  watch = setTimeout(async () => {
+    if (my !== loadTok || audio.readyState >= 3 || audio.currentTime > 0) return;
+    if (triedFb.has(t.id)) return skipBad();
+    triedFb.add(t.id); toast("অন্য সোর্সে চেষ্টা করছি…");
+    try { const u = await resolveAudio(t, true); if (my !== loadTok) return; audio.src = u; audio.play().catch(() => {}); armWatch(t, my); } catch { skipBad(); }
+  }, 9000);
+}
+async function load(autoplay) {
+  const t = curTrack(); if (!t) return;
+  const my = ++loadTok; triedFb.delete(t.id);
+  recent = [t, ...recent.filter((x) => x.id !== t.id)].slice(0, 30);
+  store.set("sur_recent", recent);
+  paintPlayer(); mediaSession();
+  audio.pause();
+  try {
+    if (t.src && t.src !== "audius" && !t.audio && !resolved.has(t.id)) toast("গান আনা হচ্ছে…");
+    const url = await resolveAudio(t, false);
+    if (my !== loadTok) return;
+    audio.src = url;
+    if (autoplay) audio.play().catch(() => {});
+    armWatch(t, my);
+  } catch { if (my === loadTok) skipBad(); }
+}
+function skipBad() {
+  toast("এই গানটা চালানো যাচ্ছে না, পরেরটা চলছে");
+  if (++fails > Math.min(queue.length, 5)) { fails = 0; return; }
+  setTimeout(() => next(false), 800);
+}
+function next(auto) {
+  if (!queue.length) return;
+  if (auto && repeat === 2) { audio.currentTime = 0; audio.play(); return; }
+  if (shuffle) qi = Math.floor(Math.random() * queue.length);
+  else if (qi + 1 < queue.length) qi++;
+  else if (repeat === 1 || !auto) qi = 0;
+  else { audio.pause(); return; }
+  load(true);
+}
+function prev() {
+  if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+  qi = qi > 0 ? qi - 1 : queue.length - 1; load(true);
+}
+function toggle() { if (!curTrack()) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
+audio.addEventListener("ended", () => next(true));
+audio.addEventListener("play", paintPlay);
+audio.addEventListener("pause", paintPlay);
+audio.addEventListener("playing", () => { fails = 0; clearTimeout(watch); });
+audio.addEventListener("error", async () => {
+  const t = curTrack(); if (!t || !audio.src) return;
+  if (!triedFb.has(t.id)) { // লিংক মেয়াদোত্তীর্ণ হলে নতুন করে আনো
+    triedFb.add(t.id); const my = loadTok;
+    try { const u = await resolveAudio(t, true); if (my !== loadTok) return; audio.src = u; audio.play().catch(() => {}); return; } catch {}
+  }
+  skipBad();
+});
+audio.addEventListener("timeupdate", () => {
+  const d = audio.duration || curTrack()?.dur || 0, c = audio.currentTime || 0;
+  $("mBar").style.width = d ? (c / d) * 100 + "%" : "0";
+  if (!seeking) { $("seek").value = d ? (c / d) * 1000 : 0; $("seek").style.setProperty("--p", (d ? (c / d) * 100 : 0) + "%"); }
+  $("cur").textContent = fmt(c); $("dur").textContent = fmt(d);
+});
+let seeking = false;
+$("seek").addEventListener("input", () => { seeking = true; $("seek").style.setProperty("--p", $("seek").value / 10 + "%"); });
+$("seek").addEventListener("change", () => {
+  const d = audio.duration || curTrack()?.dur || 0;
+  audio.currentTime = (d * $("seek").value) / 1000; seeking = false;
+});
+const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+function paintPlay() {
+  const ic = audio.paused ? ICON.play : ICON.pause;
+  $("mPlay").innerHTML = ic; $("bPlay").innerHTML = ic;
+  document.body.classList.toggle("playing", !audio.paused && !!curTrack());
+}
+function paintPlayer() {
+  const t = curTrack(); if (!t) return;
+  $("mini").style.display = "flex";
+  const bg = t.art ? `url("${t.art}")` : "";
+  $("mArt").style.backgroundImage = bg; $("fArt").style.backgroundImage = bg;
+  $("mT").textContent = t.title; $("mS").textContent = t.artist;
+  $("fT").textContent = t.title; $("fS").textContent = t.artist;
+  $("bLike").textContent = isLiked(t.id) ? "♥ Liked" : "♡ Like";
+  $("bShuf").classList.toggle("on", shuffle);
+  $("bRep").classList.toggle("on", repeat > 0);
+  $("bRep").style.opacity = repeat === 2 ? 1 : 0.95;
+  paintPlay();
+  $("upnext").innerHTML = queue.slice(qi + 1, qi + 11).map((x, k) => rowHtml(x, qi + 1 + k, false, "q")).join("") || '<div class="empty">আর কোনো গান নেই</div>';
+  document.querySelectorAll(".row").forEach((r) => r.classList.toggle("cur", r.dataset.id === t.id && r.dataset.src !== "q"));
+}
+function mediaSession() {
+  if (!("mediaSession" in navigator)) return;
+  const t = curTrack();
+  navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, artwork: t.art ? [{ src: t.art, sizes: "480x480" }] : [] });
+  navigator.mediaSession.setActionHandler("play", toggle);
+  navigator.mediaSession.setActionHandler("pause", toggle);
+  navigator.mediaSession.setActionHandler("nexttrack", () => next(false));
+  navigator.mediaSession.setActionHandler("previoustrack", prev);
+}
+const isLiked = (id) => liked.some((x) => x.id === id);
+function toggleLike(t) {
+  if (isLiked(t.id)) { liked = liked.filter((x) => x.id !== t.id); toast("Library থেকে সরানো হয়েছে"); }
+  else { liked = [t, ...liked]; toast("Library তে যোগ হয়েছে"); }
+  store.set("sur_liked", liked); paintPlayer();
+  if (tab === "library" && !listCtx) render();
+}
+
+/* ---------- ui helpers ---------- */
+let toastTimer;
+function toast(m) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.style.display = "none"), 2200); }
+let shown = []; // tracks currently shown in #view, by index
+function rowHtml(t, i, withMore = true, src = "v") {
+  return `<div class="row${curTrack()?.id === t.id && src !== "q" ? " cur" : ""}" data-i="${i}" data-id="${esc(t.id)}" data-src="${src}">
+    <div class="art" style="background-image:url('${esc(t.art)}')"></div>
+    <div class="tx"><div class="t">${esc(t.title)}</div><div class="s">${esc(t.artist)}${t.plays ? " • " + short(t.plays) + " plays" : ""}</div></div>
+    <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+    ${withMore ? `<button class="more" data-more="${i}" aria-label="More">${ICON.more}</button>` : ""}
+  </div>`;
+}
+function short(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + "m" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(n); }
+function cardsHtml(list, base) {
+  return `<div class="cards">${list.map((t, i) => `<div class="card" data-i="${base + i}"><div class="art" style="background-image:url('${esc(t.art)}')"></div><div class="t">${esc(t.title)}</div><div class="s">${esc(t.artist)}</div></div>`).join("")}</div>`;
+}
+const loading = '<div class="load">লোড হচ্ছে…</div>';
+const failed = '<div class="empty">গান আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="chip on" onclick="render()">Retry</button></div>';
+
+/* ---------- views ---------- */
+let tab = "home", mood = null, listCtx = null, token = 0;
+
+function setChips(on) {
+  $("chips").style.display = on ? "flex" : "none";
+  if (!on) return;
+  $("chips").innerHTML = [["All", null], ...MOODS].map(([n, q]) => `<button class="chip${mood === q ? " on" : ""}" data-q="${q ?? ""}">${n}</button>`).join("");
+}
+async function render() {
+  const my = ++token, v = $("view");
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  if (listCtx) return renderList(my);
+  setChips(tab === "home");
+  try {
+    if (tab === "home") {
+      v.innerHTML = loading;
+      if (mood) {
+        const res = await api("/tracks/search", { query: mood, limit: 30 });
+        if (my !== token) return;
+        shown = res;
+        v.innerHTML = `<h2>${esc(MOODS.find((m) => m[1] === mood)[0])}<button class="pill" data-all>Play all</button></h2>` + (res.map((t, i) => rowHtml(t, i)).join("") || '<div class="empty">কিছু পাওয়া যায়নি</div>');
+        return;
+      }
+      const [trend, ...rest] = await Promise.all([
+        api("/tracks/trending", { time: "week", limit: 20 }),
+        ...["Lo-Fi", "Pop", "Electronic", "Hip-Hop/Rap", "Acoustic"].map((g) => api("/tracks/trending", { genre: g, time: "week", limit: 12 }).catch(() => [])),
+      ]);
+      if (my !== token) return;
+      shown = [...trend];
+      let html = "";
+      if (recent.length) { const base = shown.length; shown.push(...recent.slice(0, 10)); html += `<h2>Listen again</h2>` + cardsHtml(recent.slice(0, 10), base); }
+      html += `<h2>Trending songs for you<button class="pill" data-all>Play all</button></h2>` + trend.slice(0, 6).map((t, i) => rowHtml(t, i)).join("");
+      const names = ["Lo-Fi", "Pop", "Electronic", "Hip-Hop/Rap", "Acoustic"];
+      rest.forEach((list, k) => { if (!list.length) return; const base = shown.length; shown.push(...list); html += `<h2>${names[k]} <button class="pill" data-genre="${esc(names[k])}">See all</button></h2>` + cardsHtml(list, base); });
+      v.innerHTML = html;
+    } else if (tab === "explore") {
+      shown = [];
+      v.innerHTML = `<h2>Browse by genre</h2><div class="grid">${GENRES.map(([g, a, b]) => `<button class="tile" style="--c1:${a};--c2:${b}" data-genre="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+      <h2>Moods</h2><div class="grid">${MOODS.map(([n, q]) => `<button class="tile" data-mood="${esc(q)}">${esc(n)}</button>`).join("")}</div>`;
+      document.querySelectorAll("[data-mood]").forEach((el, i) => { const c = MC[i % MC.length]; el.style.setProperty("--c1", c[0]); el.style.setProperty("--c2", c[1]); });
+    } else if (tab === "library") {
+      shown = liked.slice();
+      v.innerHTML = `<h2>Liked songs${liked.length ? `<button class="pill" data-all>Play all</button>` : ""}</h2>` +
+        (liked.length ? liked.map((t, i) => rowHtml(t, i)).join("") : '<div class="empty">এখনো কিছু Like করেননি। যেকোনো গানের ⋮ মেনু থেকে Library তে যোগ করুন।</div>');
+    } else if (tab === "search") {
+      v.innerHTML = `<div class="search"><svg viewBox="0 0 24 24" style="color:var(--mute)"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" type="search" placeholder="গান বা শিল্পীর নাম" autocomplete="off"></div><div style="padding:0 16px 6px"><button class="chip" id="aiBtn">✨ AI দিয়ে গান সাজেস্ট</button> <span class="s">বা YouTube / Facebook লিংক পেস্ট করুন</span></div><div id="res"></div>`;
+      const inp = $("q"); inp.focus(); let tm;
+      inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => doSearch(inp.value.trim()), 350); });
+      $("aiBtn").addEventListener("click", () => aiSuggest(inp.value.trim()));
+    }
+  } catch (e) { if (my === token) $("view").innerHTML = failed; }
+}
+let searchTok = 0;
+async function doSearch(q) {
+  const box = $("res"); if (!box) return;
+  const my = ++searchTok;
+  if (!q) { box.innerHTML = '<div class="empty">কী শুনতে চান লিখুন</div>'; shown = []; return; }
+  box.innerHTML = loading;
+  try {
+    if (/^https?:\/\//i.test(q)) {
+      const t = await fromLink(q);
+      if (my !== searchTok || !$("res")) return;
+      shown = [t]; box.innerHTML = rowHtml(t, 0); return;
+    }
+    const [top, aud] = await Promise.all([
+      sur("search", { q }).then((r) => r.tracks || []).catch(() => []),
+      api("/tracks/search", { query: q, limit: 30 }).catch(() => []),
+    ]);
+    if (my !== searchTok || !$("res")) return;
+    shown = [...top, ...aud];
+    let h = "";
+    if (top.length) h += '<h2 class="sec">YouTube / Spotify</h2>' + top.map((t, i) => rowHtml(t, i)).join("");
+    if (aud.length) h += '<h2 class="sec">Audius</h2>' + aud.map((t, i) => rowHtml(t, top.length + i)).join("");
+    box.innerHTML = h || '<div class="empty">কিছু পাওয়া যায়নি</div>';
+  } catch { if (my === searchTok && $("res")) box.innerHTML = '<div class="empty">লিংক থেকে গান আনা যায়নি। অন্য লিংক বা নাম দিয়ে চেষ্টা করুন।</div>'; }
+}
+async function aiSuggest(d) {
+  const box = $("res"); if (!box) return;
+  if (!d) return toast("আগে লিখুন কেমন গান চান");
+  ++searchTok; shown = []; box.innerHTML = loading;
+  try {
+    const r = await sur("ai", { text: `Suggest 8 real songs for: ${d}. Reply ONLY with 8 lines in the format "Song title - Artist". No numbering, no extra text.` });
+    const lines = (r.text || "").split("\n").map((x) => x.replace(/^\s*(\d+[.)]|[-*•])\s*/, "").trim()).filter((x) => x.length > 2 && x.length < 90).slice(0, 10);
+    if (!$("res")) return;
+    box.innerHTML = lines.length ? '<h2 class="sec">AI সাজেশন (ট্যাপ করে সার্চ)</h2>' + lines.map((l) => `<button class="row sug" data-sug="${esc(l)}"><div class="tx"><div class="t">${esc(l)}</div></div></button>`).join("") : '<div class="empty">সাজেশন পাওয়া যায়নি</div>';
+  } catch { if ($("res")) box.innerHTML = '<div class="empty">AI এখন উত্তর দিচ্ছে না, পরে চেষ্টা করুন।</div>'; }
+}
+async function renderList(my) {
+  const v = $("view"); setChips(false);
+  v.innerHTML = `<button class="back" data-back>${ICON.back} ${esc(listCtx.title)}</button>` + loading;
+  try {
+    const res = listCtx.genre ? await api("/tracks/trending", { genre: listCtx.genre, time: "week", limit: 40 }) : await api("/tracks/search", { query: listCtx.q, limit: 40 });
+    if (my !== token) return;
+    shown = res;
+    v.innerHTML = `<button class="back" data-back>${ICON.back} ${esc(listCtx.title)}</button><h2 style="margin-top:6px">${esc(listCtx.title)}<button class="pill" data-all>Play all</button></h2>` + (res.map((t, i) => rowHtml(t, i)).join("") || '<div class="empty">কিছু পাওয়া যায়নি</div>');
+  } catch { v.innerHTML = failed; }
+}
+
+/* ---------- sheet ---------- */
+function openSheet(t) {
+  $("sheetBox").innerHTML = `<div class="hd"><div class="t">${esc(t.title)}</div><div class="s">${esc(t.artist)}</div></div>
+    <button data-a="next">Play next</button><button data-a="queue">Add to queue</button>
+    <button data-a="like">${isLiked(t.id) ? "Library থেকে সরান" : "Library তে যোগ করুন"}</button>${t.yt ? '<button data-a="vid">🎬 ভিডিও লিংক</button>' : ""}<button data-a="mp3">⬇ MP3 লিংক</button><button data-a="x">বন্ধ করুন</button>`;
+  $("sheet").style.display = "flex";
+  $("sheetBox").onclick = (e) => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a === "mp3" || a === "vid") return getLinks(t, a);
+    if (a === "next") { if (!queue.length) playList([t], 0); else queue.splice(qi + 1, 0, t); toast("পরে চলবে"); }
+    if (a === "queue") { if (!queue.length) playList([t], 0); else queue.push(t); toast("Queue তে যোগ হয়েছে"); }
+    if (a === "like") toggleLike(t);
+    $("sheet").style.display = "none"; if (curTrack()) paintPlayer();
+  };
+}
+async function getLinks(t, kind) {
+  const box = $("sheetBox"), hd = box.querySelector(".hd").outerHTML;
+  box.innerHTML = hd + '<div class="load">লিংক আনা হচ্ছে…</div>';
+  try {
+    const u = kind === "mp3" ? await resolveAudio(t, false) : (await sur("video", { url: t.yt })).video;
+    box.innerHTML = hd + `<a class="dl" href="${esc(u)}" target="_blank" rel="noopener" download>${kind === "mp3" ? "MP3 খুলুন / ডাউনলোড" : "ভিডিও খুলুন / ডাউনলোড"}</a><button data-a="x">বন্ধ করুন</button>`;
+  } catch { box.innerHTML = hd + '<div class="empty">লিংক পাওয়া যায়নি</div><button data-a="x">বন্ধ করুন</button>'; }
+}
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").style.display = "none"; });
+
+/* ---------- events ---------- */
+$("view").addEventListener("click", (e) => {
+  const t = e.target;
+  const sg = t.closest("[data-sug]"); if (sg) { const i = $("q"); if (i) i.value = sg.dataset.sug; return doSearch(sg.dataset.sug); }
+  const more = t.closest("[data-more]"); if (more) return openSheet(shown[+more.dataset.more]);
+  if (t.closest("[data-back]")) { listCtx = null; return render(); }
+  if (t.closest("[data-all]")) { if (shown.length) playList(shown, 0); return; }
+  const g = t.closest("[data-genre]"); if (g) { listCtx = { title: g.dataset.genre, genre: g.dataset.genre }; return render(); }
+  const m = t.closest("[data-mood]"); if (m) { const n = MOODS.find((x) => x[1] === m.dataset.mood); listCtx = { title: n[0], q: n[1] }; return render(); }
+  const el = t.closest("[data-i]"); if (el) playList(shown, +el.dataset.i);
+});
+$("chips").addEventListener("click", (e) => { const c = e.target.closest("[data-q]"); if (!c) return; mood = c.dataset.q || null; render(); });
+document.querySelector("nav").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab; listCtx = null; render(); });
+$("goSearch").addEventListener("click", () => { tab = "search"; listCtx = null; render(); });
+$("mPlay").addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+$("mini").addEventListener("click", () => { $("full").style.display = "flex"; });
+$("fClose").addEventListener("click", () => { $("full").style.display = "none"; });
+$("fMore").addEventListener("click", () => curTrack() && openSheet(curTrack()));
+$("bPlay").addEventListener("click", toggle);
+$("bNext").addEventListener("click", () => next(false));
+$("bPrev").addEventListener("click", prev);
+$("bShuf").addEventListener("click", () => { shuffle = !shuffle; paintPlayer(); });
+$("bRep").addEventListener("click", () => { repeat = (repeat + 1) % 3; toast(["Repeat বন্ধ", "সব গান Repeat", "এই গান Repeat"][repeat]); paintPlayer(); });
+$("bLike").addEventListener("click", () => curTrack() && toggleLike(curTrack()));
+$("upnext").addEventListener("click", (e) => { const el = e.target.closest("[data-i]"); if (el) { qi = +el.dataset.i; load(true); } });
+
+/* ---------- sparkle + গানের সাথে নাচা অ্যানিমেশন ---------- */
+const MC = [["#22d3ee", "#0891b2"], ["#ff4f9a", "#be185d"], ["#8b5cf6", "#4c1d95"], ["#f472b6", "#8b5cf6"], ["#22d3ee", "#8b5cf6"], ["#ff4f9a", "#f59e0b"], ["#6366f1", "#22d3ee"], ["#f43f5e", "#8b5cf6"], ["#14b8a6", "#22d3ee"]];
+const FX = { beat: 0, last: 0 };
+const sc = $("stars"), sx = sc.getContext("2d"), vc = $("viz"), vx = vc.getContext("2d");
+const SCOL = ["34,211,238", "255,79,154", "139,92,246", "255,255,255"];
+const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.5, p: Math.random() * 6.28, s: Math.random() * 1.5 + 0.6, c: SCOL[(Math.random() * 4) | 0], v: Math.random() * 0.012 + 0.003 }));
+let DPR = 1, SW = 0, SH = 0;
+function fit() { DPR = Math.min(devicePixelRatio || 1, 2); SW = sc.width = innerWidth * DPR; SH = sc.height = innerHeight * DPR; }
+addEventListener("resize", fit); fit();
+// i-তম বার (বাঁ দিকে বেস, ডান দিকে ট্রেবল) এর উচ্চতা 0..1
+function barVal(i, n, t, kick, hat) {
+  const w = 1 - i / (n - 1);
+  const nz = (Math.sin(t * 3.1 + i * 1.7) + Math.sin(t * 5.3 + i * 0.9) + 2) / 4;
+  return Math.min(1, 0.1 + 0.9 * (w * w * kick * 0.95 + (1 - w) * hat * 0.75 + nz * 0.38));
+}
+function loop(ms) {
+  const t = ms / 1000, dt = Math.min(0.05, t - FX.last); FX.last = t;
+  const playing = !audio.paused && !!curTrack();
+  const kick = Math.exp(-((t * 2) % 1) * 5), hat = Math.exp(-((t * 4 + 0.5) % 1) * 8);
+  FX.beat += ((playing ? kick : 0) - FX.beat) * 0.35;
+  document.documentElement.style.setProperty("--beat", FX.beat.toFixed(3));
+  const b = FX.beat;
+  // তারা / ঝিকিমিকি
+  sx.clearRect(0, 0, SW, SH);
+  for (const s of stars) {
+    s.y -= s.v * dt * (1 + b * 6); if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+    const tw = 0.5 + 0.5 * Math.sin(t * s.s + s.p), a = Math.min(1, (0.2 + 0.8 * tw) * (1 + b * 0.9));
+    const x = s.x * SW, y = s.y * SH, r = s.r * DPR * (1 + b * 0.6);
+    sx.fillStyle = `rgba(${s.c},${a * 0.18})`; sx.beginPath(); sx.arc(x, y, r * 3.2, 0, 6.283); sx.fill();
+    sx.fillStyle = `rgba(${s.c},${a})`; sx.beginPath(); sx.arc(x, y, r, 0, 6.283); sx.fill();
+    if (s.r > 1.5) { sx.strokeStyle = `rgba(255,255,255,${a * 0.8})`; sx.lineWidth = DPR * 0.8; const L = r * 4 * (0.5 + tw); sx.beginPath(); sx.moveTo(x - L, y); sx.lineTo(x + L, y); sx.moveTo(x, y - L); sx.lineTo(x, y + L); sx.stroke(); }
+  }
+  // পেছনে নিচে হালকা স্পেকট্রাম (গান চললে সাইট জুড়ে নাচে)
+  if (playing) {
+    const n = 48, bw = SW / n, g = sx.createLinearGradient(0, 0, SW, 0);
+    g.addColorStop(0, "rgba(34,211,238,.22)"); g.addColorStop(0.5, "rgba(139,92,246,.22)"); g.addColorStop(1, "rgba(255,79,154,.22)");
+    sx.fillStyle = g;
+    for (let i = 0; i < n; i++) { const h = barVal(i, n, t, kick, hat) * SH * 0.22; sx.fillRect(i * bw + bw * 0.15, SH - h, bw * 0.7, h); }
+  }
+  // ফুল প্লেয়ারের ভিজুয়ালাইজার
+  if ($("full").style.display === "flex") {
+    const w = vc.clientWidth, h = vc.clientHeight;
+    if (vc.width !== w * DPR || vc.height !== h * DPR) { vc.width = w * DPR; vc.height = h * DPR; }
+    vx.clearRect(0, 0, vc.width, vc.height);
+    const n = 40, bw = vc.width / n, mid = vc.height / 2, g = vx.createLinearGradient(0, 0, vc.width, 0);
+    g.addColorStop(0, "#22d3ee"); g.addColorStop(0.5, "#8b5cf6"); g.addColorStop(1, "#ff4f9a");
+    vx.fillStyle = g;
+    for (let i = 0; i < n; i++) {
+      const v = playing ? barVal(i, n, t, kick, hat) : 0.06 + 0.03 * Math.sin(t * 2 + i), bh = Math.max(3 * DPR, v * mid * 0.95);
+      vx.beginPath(); vx.roundRect(i * bw + bw * 0.18, mid - bh, bw * 0.64, bh * 2, bw * 0.3); vx.fill();
+    }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- ৫ সেকেন্ডের লোডিং স্ক্রিন ---------- */
+(function boot() {
+  const el = $("boot"), fill = $("bFill"), pct = $("bPct"), tip = $("bTip"), wave = $("bWave");
+  wave.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${(-i * 0.09).toFixed(2)}s;animation-duration:${(0.7 + (i % 5) * 0.12).toFixed(2)}s"></i>`).join("");
+  const tips = ["সুর খুঁজছি…", "বেস চড়াচ্ছি…", "তারা সাজাচ্ছি ✦", "রঙ মেলাচ্ছি…", "প্রায় হয়ে গেছে ♪"];
+  const T = 5000, t0 = performance.now();
+  (function tick(n) {
+    const x = Math.min(1, (n - t0) / T), e = -(Math.cos(Math.PI * x) - 1) / 2;
+    fill.style.width = e * 100 + "%"; pct.textContent = Math.round(e * 100) + "%";
+    tip.textContent = tips[Math.min(tips.length - 1, Math.floor(x * tips.length))];
+    if (x < 1) requestAnimationFrame(tick);
+    else { el.classList.add("out"); setTimeout(() => el.remove(), 800); }
+  })(t0);
+})();
+
+paintPlay();
+render();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+</script>
+</body>
+</html>
