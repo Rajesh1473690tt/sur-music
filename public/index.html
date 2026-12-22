@@ -154,6 +154,19 @@ body.playing .eq i{animation-play-state:running}
 .tgb b:nth-of-type(1){top:3px;left:8px}.tgb b:nth-of-type(2){bottom:2px;left:32%;animation-delay:.4s}.tgb b:nth-of-type(3){top:2px;left:66%;animation-delay:.8s}.tgb b:nth-of-type(4){bottom:5px;right:7px;animation-delay:1.2s}
 .tgb:active{transform:scale(.96)}
 @keyframes glow{0%,100%{box-shadow:0 0 10px rgba(34,211,238,.55),0 0 18px rgba(139,92,246,.35)}50%{box-shadow:0 0 18px rgba(255,79,154,.95),0 0 34px rgba(34,211,238,.6)}}
+/* ===== visitor stats ===== */
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 16px 0;padding:8px 4px;border-radius:12px;background:rgba(15,21,51,.8);border:1px solid rgba(34,211,238,.35)}
+#stats span{display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+#stats b{font-size:1.2rem;color:var(--acc)}
+#people,#ask{position:fixed;inset:0;z-index:25;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+.mbox{width:min(100%,360px);max-height:75vh;display:flex;flex-direction:column;background:var(--bg2);border:1px solid rgba(139,92,246,.6);border-radius:18px;padding:16px 8px;box-shadow:0 0 30px rgba(139,92,246,.45)}
+.mbox h3{margin:0 16px 8px}
+#pplList{overflow-y:auto;flex:1}
+.ppl{display:flex;gap:12px;padding:8px 16px}.ppl b{color:var(--acc);min-width:28px}.ppl span{min-width:0}
+.mbox input{margin:6px 16px;padding:12px;border-radius:10px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);font:inherit}
+.mbox form{display:flex;flex-direction:column}
+.mbox .go{margin:8px 16px 0;padding:11px;border-radius:10px;background:var(--grad);color:#05081a;font-weight:700}
+.mbox .alt{margin-top:10px;color:var(--mute)}
 /* loading screen */
 #boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;animation:bootOut .7s ease 16s forwards}
 #boot::before{content:"";position:absolute;inset:-20%;background:radial-gradient(45% 40% at 20% 20%,rgba(34,211,238,.32),transparent 70%),radial-gradient(45% 40% at 85% 75%,rgba(255,79,154,.3),transparent 70%),radial-gradient(40% 40% at 50% 50%,rgba(139,92,246,.28),transparent 70%);animation:aur 6s ease-in-out infinite alternate}
@@ -196,6 +209,7 @@ body.playing .eq i{animation-play-state:running}
     <a class="tgb bot" href="https://t.me/sur_musig_bot" target="_blank" rel="noopener">𝐒𝐔𝐑-𝐌𝐔𝐒𝐈𝐆-𝐁𝐎𝐓<b>✦</b><b>✧</b><b>✦</b><b>✧</b></a>
     <a class="tgb sup" href="https://t.me/ApXeminibot" target="_blank" rel="noopener">𝐒𝐔𝐏𝐏𝐎𝐑𝐓𝐄𝐑<b>✦</b><b>✧</b><b>✦</b><b>✧</b></a>
   </div>
+  <button id="stats" aria-label="Show visitor list"><span><b id="st_visitors">–</b>Visitors</span><span><b id="st_opens">–</b>Opens</span><span><b id="st_listeners">–</b>Listeners</span></button>
   <div class="chips" id="chips"></div>
   <div id="view"></div>
 </div>
@@ -239,6 +253,9 @@ body.playing .eq i{animation-play-state:running}
 
 <div id="sheet"><div class="box" id="sheetBox"></div></div>
 <div id="toast"></div>
+<div id="people"><div class="mbox"><h3>Who visited</h3><div id="pplList"></div><button class="alt" id="pplClose">Close</button></div></div>
+<div id="ask"><div class="mbox"><h3>What's your name?</h3><div class="s" style="padding:0 16px;white-space:normal">Your name will be shown to everyone in the visitor list.</div>
+  <form id="askForm"><input id="askName" maxlength="30" placeholder="Your name" autocomplete="nickname"><button class="go" type="submit">Continue</button></form><button class="alt" id="askSkip">Skip</button></div></div>
 
 <script>
 "use strict";
@@ -692,5 +709,6 @@ paintPlay();
 render();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 </script>
+<script src="/stats.js"></script>
 </body>
 </html>
