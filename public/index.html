@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060917">
 <title>NO LOVE</title>
+<link rel="preload" as="image" href="/banner.jpg">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
@@ -143,23 +144,25 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 body.playing .eq i{animation-play-state:running}
 #mini .eq,.row.cur .eq{display:flex}
 @keyframes eq{0%,100%{height:18%}50%{height:100%}}
+/* ===== টেলিগ্রাম বাটন ===== */
+.tg{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:8px 16px 4px}
+.tgb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 6px;border-radius:14px;text-decoration:none;color:#fff;font-family:"Noto Sans Math","Segoe UI Symbol","Cambria Math",sans-serif;font-weight:900;font-size:clamp(.78rem,3.6vw,1rem);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 1px #fff;-webkit-text-stroke:.35px #fff;background-size:300% 100%;border:1.5px solid rgba(255,255,255,.55);animation:flow 4s linear infinite,glow 1.8s ease-in-out infinite}
+.tgb.bot{background-image:linear-gradient(90deg,#ff0080,#7928ca,#0070f3,#00dfd8,#7928ca,#ff0080,#7928ca)}
+.tgb.sup{background-image:linear-gradient(90deg,#ff8a00,#e52e71,#9b23ea,#e52e71,#ff8a00,#e52e71,#9b23ea)}
+.tgb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%);transform:translateX(-130%);animation:sweep 2.8s ease-in-out infinite;pointer-events:none}
+.tgb b{position:absolute;font-size:.75rem;-webkit-text-stroke:0;text-shadow:0 0 6px #fff,0 0 12px #ffe66d;opacity:0;animation:tw 1.6s ease-in-out infinite;pointer-events:none}
+.tgb b:nth-of-type(1){top:3px;left:8px}.tgb b:nth-of-type(2){bottom:2px;left:32%;animation-delay:.4s}.tgb b:nth-of-type(3){top:2px;left:66%;animation-delay:.8s}.tgb b:nth-of-type(4){bottom:5px;right:7px;animation-delay:1.2s}
+.tgb:active{transform:scale(.96)}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(34,211,238,.55),0 0 18px rgba(139,92,246,.35)}50%{box-shadow:0 0 18px rgba(255,79,154,.95),0 0 34px rgba(34,211,238,.6)}}
 /* loading screen */
-#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;animation:bootOut .7s ease 5.4s forwards}
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;animation:bootOut .7s ease 16s forwards}
 #boot::before{content:"";position:absolute;inset:-20%;background:radial-gradient(45% 40% at 20% 20%,rgba(34,211,238,.32),transparent 70%),radial-gradient(45% 40% at 85% 75%,rgba(255,79,154,.3),transparent 70%),radial-gradient(40% 40% at 50% 50%,rgba(139,92,246,.28),transparent 70%);animation:aur 6s ease-in-out infinite alternate}
 #boot.out{animation:bootOut .7s ease forwards}
 @keyframes bootOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
-.bt{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;width:min(86vw,340px);text-align:center}
-.orb{position:relative;width:170px;height:170px;display:grid;place-items:center}
-.orb .ring{position:absolute;border-radius:50%;border:2px solid transparent}
-.orb .r1{inset:0;border-top-color:#22d3ee;border-bottom-color:#22d3ee;animation:spin 2.2s linear infinite;box-shadow:0 0 18px rgba(34,211,238,.45)}
-.orb .r2{inset:16px;border-left-color:#ff4f9a;border-right-color:#ff4f9a;animation:spin 1.6s linear infinite reverse;box-shadow:0 0 18px rgba(255,79,154,.45)}
-.orb .r3{inset:32px;border:2px dashed rgba(139,92,246,.8);animation:spin 5s linear infinite}
-.orb .core{width:68px;height:68px;border-radius:50%;background:var(--grad);display:grid;place-items:center;animation:pulse 1.4s ease-in-out infinite;box-shadow:0 0 30px rgba(139,92,246,.8)}
-.orb .core svg{width:32px;height:32px;fill:#05081a}
-.orb .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #22d3ee;inset:0;margin:auto;--r:85px;animation:orbit 3s linear infinite}
-.orb .d2{animation-duration:4.2s;animation-direction:reverse;box-shadow:0 0 12px 3px #ff4f9a;--r:69px}
-.orb .d3{animation-duration:2.4s;box-shadow:0 0 12px 3px #8b5cf6;--r:53px}
-@keyframes orbit{from{transform:rotate(0) translateY(calc(var(--r) * -1))}to{transform:rotate(360deg) translateY(calc(var(--r) * -1))}}
+.bt{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;width:min(92vw,520px,100vh);text-align:center}
+.frame{position:relative;width:100%;border-radius:18px;padding:3px;background:linear-gradient(90deg,#a5f3fc,#f9a8d4,#c4b5fd,#a5f3fc,#f9a8d4);background-size:300% 100%;animation:flow 4s linear infinite,frameglow 2.4s ease-in-out infinite}
+.frame img{display:block;width:100%;height:auto;border-radius:15px}
+@keyframes frameglow{0%,100%{box-shadow:0 0 22px rgba(165,243,252,.55),0 0 48px rgba(196,181,253,.35)}50%{box-shadow:0 0 34px rgba(249,168,212,.8),0 0 70px rgba(165,243,252,.45)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bt .nl{font-size:1.9rem}
 .wave{display:flex;align-items:center;gap:3px;height:44px}
@@ -176,8 +179,7 @@ body.playing .eq i{animation-play-state:running}
 <canvas id="stars"></canvas>
 <div id="boot">
   <div class="bt">
-    <div class="orb"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="dot"></i><i class="dot d2"></i><i class="dot d3"></i>
-      <div class="core"><svg viewBox="0 0 24 24"><path d="M12 3v10.5A4 4 0 1 0 14 17V7h4V3z"/></svg></div></div>
+    <div class="frame"><img src="/banner.jpg" alt="SUR-MUSIG" width="1280" height="720"></div>
     <div class="nlw"><span class="nl">⦏𝐍𝐎 𝐋𝐎𝐕𝐄⦐</span><b class="tw t1">✦</b><b class="tw t2">✦</b><b class="tw t3">✧</b></div>
     <div class="wave" id="bWave"></div>
     <div class="pbar"><b id="bFill"></b></div>
@@ -190,6 +192,10 @@ body.playing .eq i{animation-play-state:running}
     <div class="sp"></div>
     <button class="ib" id="goSearch" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></button>
   </header>
+  <div class="tg">
+    <a class="tgb bot" href="https://t.me/sur_musig_bot" target="_blank" rel="noopener">𝐒𝐔𝐑-𝐌𝐔𝐒𝐈𝐆-𝐁𝐎𝐓<b>✦</b><b>✧</b><b>✦</b><b>✧</b></a>
+    <a class="tgb sup" href="https://t.me/ApXeminibot" target="_blank" rel="noopener">𝐒𝐔𝐏𝐏𝐎𝐑𝐓𝐄𝐑<b>✦</b><b>✧</b><b>✦</b><b>✧</b></a>
+  </div>
   <div class="chips" id="chips"></div>
   <div id="view"></div>
 </div>
@@ -667,12 +673,12 @@ function loop(ms) {
 }
 requestAnimationFrame(loop);
 
-/* ---------- ৫ সেকেন্ডের লোডিং স্ক্রিন ---------- */
+/* ---------- ১৫ সেকেন্ডের লোডিং স্ক্রিন ---------- */
 (function boot() {
   const el = $("boot"), fill = $("bFill"), pct = $("bPct"), tip = $("bTip"), wave = $("bWave");
   wave.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${(-i * 0.09).toFixed(2)}s;animation-duration:${(0.7 + (i % 5) * 0.12).toFixed(2)}s"></i>`).join("");
   const tips = ["সুর খুঁজছি…", "বেস চড়াচ্ছি…", "তারা সাজাচ্ছি ✦", "রঙ মেলাচ্ছি…", "প্রায় হয়ে গেছে ♪"];
-  const T = 5000, t0 = performance.now();
+  const T = 15000, t0 = performance.now();
   (function tick(n) {
     const x = Math.min(1, (n - t0) / T), e = -(Math.cos(Math.PI * x) - 1) / 2;
     fill.style.width = e * 100 + "%"; pct.textContent = Math.round(e * 100) + "%";
